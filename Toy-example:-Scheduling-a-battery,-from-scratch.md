@@ -1,5 +1,11 @@
 # **Toy example: Scheduling a battery, from scratch**
 ## Overview
+Let's explain what each step does in this project.
+* [Step 1: Installing Flexmeasures and Database](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#1-step-1-installing-flexmeasures-and-database): Here we are installing the FlexMeasures platform, and then use Docker to run a postgres database and tell FlexMeasures to create all tables. 
+* [Step 2: Adding some structural Data](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#2-step-2-adding-some-structural-data): In order to interact with structural data, we are adding an account in flexmeasures. 
+* [Step 3: Adding some price data](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#3-step-3-adding-some-price-data): In this step, we add price-time data (beliefs), that is, prices at various times of the day, and send it to Flexmeasure.
+* [Step 4: Scheduling](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#4--step-4-scheduling): Given our price-time data, we'll request a charging sensor schedule from FlexMeasures (Id 2). We must also specify what we want to optimise against. We pass the Id of our market price sensor here. To keep things simple, we'll only request a 12-hour window beginning at 7 a.m. Finally, the scheduler should be aware of the battery's state of charge when the schedule begins (50%) and its roundtrip efficiency (90%). We began our schedule after the high price peak (at 5 a.m.) and had to finish before the second price peak was fully realised (at 9pm). Using this method, we had some opportunities to optimise. For example, we buy at the lowest price (around 3 p.m.) and sell when prices begin to rise again (around 6pm).
+* Drawback:  We are unable to optimise for every hour of the day using this method. 
 ## 1. Step 1: Installing Flexmeasures and Database 
 ```code-block:: console
 $ docker pull lfenergy/flexmeasures:latest
