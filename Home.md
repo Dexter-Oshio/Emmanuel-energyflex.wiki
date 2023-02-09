@@ -23,14 +23,14 @@ The use of FlexMeasures in integrated scenarios with increased complexity become
 In these cases, our goal is to assist you in achieving "value stacking," which is frequently required to achieve a positive business case.
 
 ## How to install FlexMeasures?
-### Installing  FlexMeasures on Windows 
+**Installing  FlexMeasures on Windows** 
 
 Install dependencies and the ``flexmeasures`` platform itself:
 
 ```python 
    pip install flexmeasures
 ```
-### Make a secret key for sessions and password salts
+**Make a secret key for sessions and password salts**
 
 Set a secret key which is used to sign user sessions and re-salt their passwords. The quickest way is with an environment variable, like this:
 
@@ -45,7 +45,7 @@ If you want to consistently use FlexMeasures, we recommend you add this setting 
   python -c "import secrets; print(secrets.token_urlsafe())"
 ```
 
-### Configure environment
+**Configure environment** 
 Set an environment variable to indicate in which environment you are operating (one out of development|testing|staging|production). We'll go with ``development`` here:
 
 ```code-block:: console
@@ -61,7 +61,7 @@ or:
 The default is ``production``\ , which will not work well on localhost due to SSL issues.
 
 
-### Preparing the time series database
+**Preparing the time series database**
 
 * Make sure you have a Postgres (Version 9+) database for FlexMeasures to use. See :ref:`host-data` (section "Getting ready to use") for instructions on this.
 * 
@@ -91,7 +91,7 @@ For a more permanent configuration, you can create your FlexMeasures configurati
 
 ### Adding data
 
-### Add an account & user
+**Add an account & user** 
 
 
 FlexMeasures is a tenant-based platform ― multiple clients can enjoy its services on one server. Let's create a tenant account first: 
@@ -113,7 +113,7 @@ FlexMeasures is also a web-based platform, so we need to create a user to authen
 * Giving the first user the ``admin`` role is probably what you want.
 
 
-### Add structure
+**Add structure**
 
 
 Populate the database with some standard asset types, user roles etc.: 
@@ -123,7 +123,7 @@ Populate the database with some standard asset types, user roles etc.:
 ```
 
 
-### Add your first asset
+ **Add your first asset**
 
 
 There are three ways to add assets:
@@ -142,7 +142,7 @@ The second way to add an asset is the UI ― head over to ``https://localhost:50
 Finally, you can also use the `POST /api/v2_0/assets <api/v2_0.html#post--api-v2_0-assets>`_ endpoint in the FlexMeasures API to create an asset.
 
 
-### Add your first sensor
+**Add your first sensor**
 
 
 Usually, we are here because we want to measure something with respect to our assets. Each assets can have sensors for that, so let's add a power sensor to our new battery asset, using the ``flexmeasures`` :ref:`cli`:
@@ -155,7 +155,7 @@ The asset ID I got from the last CLI command, or I could consult ``flexmeasures 
 `note:` The event resolution is given in minutes. Capacity is something unique to power sensors, so it is added as an attribute.
 
 
-### Add time series data (beliefs)
+**Add time series data (beliefs)**
 
 There are three ways to add data:
 
@@ -177,7 +177,7 @@ Finally, you can tell FlexMeasures to create forecasts for your meter data with 
 
 ### Run FlexMeasures
 
-### Running the web service
+ **Running the web service**
 
 
 It's finally time to start running FlexMeasures:
@@ -195,15 +195,15 @@ When you see the dashboard, the map will not work. For that, you'll need to get 
 
 
 
-### Other settings, for full functionality
+ **Other settings, for full functionality**
 
 
-### Set mail settings
+**Set mail settings**
 
 
 For FlexMeasures to be able to send email to users (e.g. for resetting passwords), you need an email account which can do that (e.g. GMail). Set the MAIL_* settings in your configuration, see :ref:`mail-config`.
 
-### Install an LP solver
+ **Install an LP solver**
 
 
 For planning balancing actions, the FlexMeasures platform uses a linear program solver. Currently that is the Cbc solver. See :ref:`solver-config` if you want to change to a different solver.
@@ -221,7 +221,7 @@ We provide a script for installing from source (without requiring ``sudo`` right
 More information (e.g. for installing on Windows) on `the Cbc website <https://projects.coin-or.org/Cbc>`_.
 
 
-### Install and configure Redis
+ **Install and configure Redis**
 
 
 To let FlexMeasures queue forecasting and scheduling jobs, install a `Redis <https://redis.io/>`_ server (or rent one) and configure access to it within FlexMeasures' config file (see above). You can find the necessary settings in :ref:`redis-config`.
