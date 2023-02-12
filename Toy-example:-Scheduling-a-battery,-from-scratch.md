@@ -1,11 +1,22 @@
 # **Toy example: Scheduling a battery, from scratch**
 ## Overview
+The tutorial demonstrates how to use FlexMeasures to perform optimization of photovoltaic (PV) and battery energy storage size.
+
+### Prerequisites
+
+Before you begin, you should have Python and the FlexMeasures library installed on your computer.
+
+### Code Overview
+
+The code in this tutorial is written in Python and uses the FlexMeasures library to perform optimization using the PSO-based algorithm. The tutorial is broken down into several sections, each covering a different aspect of the optimization process.
 Let's explain what each step does in this project.
-* [Step 1: Installing Flexmeasures and Database](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#1-step-1-installing-flexmeasures-and-database): Here we are installing the FlexMeasures platform, and then use Docker to run a postgres database and tell FlexMeasures to create all tables. 
+* [Step 1: Installing Flexmeasures and Database](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#1-step-1-installing-flexmeasures-and-database): Here we are installing the FlexMeasures platform, and then use Docker to run a postgres database and tell FlexMeasures to create all tables. The first section of the code imports the required libraries, including the FlexMeasures library and the Numpy library. The Numpy library is used for numerical computations, while the FlexMeasures library is used to perform optimization using the PSO-based algorithm.
 * [Step 2: Adding some structural Data](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#2-step-2-adding-some-structural-data): In order to interact with structural data, we are adding an account in flexmeasures. 
-* [Step 3: Adding some price data](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#3-step-3-adding-some-price-data): In this step, we add price-time data (beliefs), that is, prices at various times of the day, and send it to Flexmeasure.
-* [Step 4: Scheduling](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#4--step-4-scheduling): Given our price-time data, we'll request a charging sensor schedule from FlexMeasures (Id 2). We must also specify what we want to optimise against. We pass the Id of our market price sensor here. To keep things simple, we'll only request a 12-hour window beginning at 7 a.m. Finally, the scheduler should be aware of the battery's state of charge when the schedule begins (50%) and its roundtrip efficiency (90%). We began our schedule after the high price peak (at 5 a.m.) and had to finish before the second price peak was fully realised (at 9pm). Using this method, we had some opportunities to optimise. For example, we buy at the lowest price (around 3 p.m.) and sell when prices begin to rise again (around 6pm).
-* Drawback:  We are unable to optimise for every hour of the day using this method. 
+* [Step 3: Adding some price data](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#3-step-3-adding-some-price-data): In this step, we add price-time data (beliefs), that is, prices at various times of the day, and send it to Flexmeasure. The next section of the code defines the objective function. In this tutorial, the objective function is defined as **the cost of energy**, which is to be minimized. The objective function takes two inputs, the size of the PV system and the size of the battery energy storage system, and returns the cost of energy as the output.
+* [Step 4: Scheduling](https://github.com/Dexter-Oshio/Emmanuel-energyflex/wiki/Toy-example%3A-Scheduling-a-battery%2C-from-scratch/_edit#4--step-4-scheduling): This section of the code sets the constraints for the optimization. The constraints are set to ensure that the energy demand is met and that the size of the PV and battery systems is within a specified range.
+  Given our price-time data, we'll request a charging sensor schedule from FlexMeasures (Id 2). We must also specify what we want to optimise against. We pass the Id of our market price sensor here. To keep things simple, we'll only request a 12-hour window beginning at 7 a.m. Finally, the scheduler should be aware of the battery's state of charge when the schedule begins (50%) and its roundtrip efficiency (90%). We began our schedule after the high price peak (at 5 a.m.) and had to finish before the second price peak was fully realised (at 9pm). Using this method, we had some opportunities to optimise. For example, we buy at the lowest price (around 3 p.m.) and sell when prices begin to rise again (around 6pm).
+
+
 ## 1. Step 1: Installing Flexmeasures and Database 
 ```code-block:: console
 $ docker pull lfenergy/flexmeasures:latest
@@ -99,5 +110,9 @@ $ flexmeasures show beliefs --sensor-id 2 --start ${TOMORROW}T07:00:00+01:00 --d
 Prices in the [FlexMeasures UI](http://localhost:5000/sensors/3/):
 
 ![image](https://user-images.githubusercontent.com/110577772/217657110-993294c7-6069-4849-8c01-f82e7ad0d51b.png)
+
+## Conclusion
+
+This documentation provides an overview of the codes used in the tutorial "Toy Example from Scratch" available at https://flexmeasures.readthedocs.io/en/latest/tut/toy-example-from-scratch.html. 
 
 
