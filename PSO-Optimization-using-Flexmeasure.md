@@ -1,1 +1,8 @@
-# PSO Optimization using Flexmeasure
+# PSO Optimization using Flexmeasures
+The Particle Swarm Optimization (PSO) algorithm is a meta-heuristic optimization technique used to solve optimization problems, including problems in machine learning, engineering, and data analysis. It is based on the behavior of a swarm of particles that move in a multidimensional search space to find the optimal solution.
+
+To use the PSO-based algorithm, the optimization problem must first be defined and the objective function must be set. Then, the PSO algorithm is initialized with a set of particles, each representing a potential solution to the problem. The particles are then moved through the search space based on their velocity and the best position they have encountered so far, as well as the best position encountered by any other particle in the swarm. This process continues until the swarm converges on a solution or reaches a stopping criterion.
+
+In terms of optimizing photovoltaic (PV) and battery energy storage size, the PSO-based algorithm can be used to find the optimal size of the PV and battery systems to minimize the cost of energy while ensuring that the system can meet the energy demand. This optimization can be performed using Flexmeasures, which is a platform that provides a comprehensive set of tools and resources for optimizing renewable energy systems.
+
+In Flexmeasures, the PSO-based algorithm can be used by defining the objective function, setting the constraints, and initializing the PSO algorithm. The objective function can be defined to minimize the cost of energy, while the constraints can be set to ensure that the energy demand is met and that the size of the PV and battery systems is within a specified range. Once the PSO algorithm has been initialized, it can be run to find the optimal solution. The results of the optimization can then be analyzed to determine the optimal size of the PV and battery systems and the cost of energy.
