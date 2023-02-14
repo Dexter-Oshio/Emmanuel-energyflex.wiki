@@ -28,3 +28,46 @@ The code is implemented in Python and makes use of the Flexmeasure API to perfor
 Code snippets:
 
 Here is an example code snippet that demonstrates the implementation of the optimization problem using the Flexmeasure API:
+```python 
+import numpy as np
+import pandas as pd
+from flexmeasures import EnergySystem
+from flexmeasures.costs import TotalCost
+from flexmeasures.constraints import BatteryConstraints
+from scipy.optimize import minimize
+import matplotlib.pyplot as plt
+
+# Load time series data for electricity prices
+data = pd.read_csv("prices.csv")
+prices = data["Price"].values
+
+# Define the EnergySystem and its components
+system = EnergySystem(timestep=1, lifetime=len(prices), u_time=1)
+pv = system.add_pv(size_max=10, size_min=0)
+bess = system.add_battery(capacity_max=10, capacity_min=0,
+                        initial_capacity=0, round_trip_efficiency=0.95)
+
+# Define the objective function to minimize total cost
+total_cost = TotalCost(prices, system, pv, bess)
+
+# Define the constraints for the battery
+battery_constraints = BatteryConstraints(bess)
+
+# Optimize the system using Particle Swarm Optimization (PSO) algorithm
+res = minimize(fun=total_cost, x0=[1, 1], bounds=[(0, 10), (0, 10)],
+               constraints=battery_constraints, method='SLSQP')
+
+# Print the results
+print("Optimal PV size: ", res.x[0])
+print("Optimal BESS size: ", res.x[1])
+print("Total cost: ", res.fun)
+
+# Plot the results
+plt.plot(prices, label="Electricity prices")
+plt.plot(system.pv.power, label="PV generation")
+plt.plot(system.battery.power, label="Battery power flow")
+plt.legend()
+plt.xlabel("Time (hours)")
+plt.ylabel("Power (kW)")
+plt.show()
+```
